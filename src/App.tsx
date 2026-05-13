@@ -78,19 +78,19 @@ const App = () => {
     visible: { opacity: 1, scale: 1, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
   };
 
-  const galleryImages = [
-    'https://images.unsplash.com/photo-1572331165267-854da2b021b1?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1515023115689-589c33041d3c?auto=format&fit=crop&q=80&w=800&h=600',
-    'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&q=80&w=800&h=600'
+  const galleryPatterns = [
+    'gallery-pattern-1',
+    'gallery-pattern-2',
+    'gallery-pattern-3',
+    'gallery-pattern-4',
+    'gallery-pattern-5',
+    'gallery-pattern-6',
+    'gallery-pattern-7',
+    'gallery-pattern-8',
+    'gallery-pattern-9',
+    'gallery-pattern-10',
+    'gallery-pattern-11',
+    'gallery-pattern-12'
   ];
 
   const WaterParticle = ({ delay, left, size }: { delay: number; left: string; size: number }) => (
@@ -286,18 +286,12 @@ const App = () => {
       <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <RippleEffect />
         
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 hero-gradient-bg">
           <motion.div
             animate={{ scale: [1, 1.1, 1] }}
             transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute inset-0"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1572331165267-854da2b021b1?auto=format&fit=crop&q=80&w=1920&h=1080"
-              alt="Luxury Pool"
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
+            className="absolute inset-0 hero-gradient-inner"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-deep-950/60 to-slate-950" />
           <div className="absolute inset-0 bg-gradient-to-r from-ocean-900/30 via-deep-900/20 to-aqua-900/30" />
           <div className="absolute inset-0 water-overlay" />
@@ -589,29 +583,29 @@ const App = () => {
                 icon: <Activity className="w-8 h-8" />,
                 title: 'Swimming Training',
                 desc: 'Professional swimming programs for all ages with certified instructors and state-of-the-art facilities.',
-                img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&q=80&w=500&h=350',
-                color: 'from-aqua-500 to-cyan-400'
+                color: 'from-aqua-500 to-cyan-400',
+                gradientClass: 'service-gradient-1'
               },
               {
                 icon: <Leaf className="w-8 h-8" />,
                 title: 'Spa Treatments',
                 desc: 'Luxurious spa treatments and massage therapies designed for ultimate relaxation and rejuvenation.',
-                img: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=500&h=350',
-                color: 'from-ocean-500 to-blue-400'
+                color: 'from-ocean-500 to-blue-400',
+                gradientClass: 'service-gradient-2'
               },
               {
                 icon: <Wind className="w-8 h-8" />,
                 title: 'Hydrotherapy',
                 desc: 'Advanced hydrotherapy for recovery, pain relief, and overall wellness enhancement.',
-                img: 'https://images.unsplash.com/photo-1515023115689-589c33041d3c?auto=format&fit=crop&q=80&w=500&h=350',
-                color: 'from-deep-500 to-indigo-400'
+                color: 'from-deep-500 to-indigo-400',
+                gradientClass: 'service-gradient-3'
               },
               {
                 icon: <Heart className="w-8 h-8" />,
                 title: 'Wellness Packages',
                 desc: 'Custom wellness packages combining training, spa access, and nutritional guidance.',
-                img: 'https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?auto=format&fit=crop&q=80&w=500&h=350',
-                color: 'from-emerald-500 to-teal-400'
+                color: 'from-emerald-500 to-teal-400',
+                gradientClass: 'service-gradient-4'
               }
             ].map((service, i) => (
               <motion.div
@@ -622,12 +616,7 @@ const App = () => {
               >
                 <div className="absolute inset-0 border-gradient rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <div className="relative bg-slate-900/80 border border-aqua-500/10 rounded-3xl h-full overflow-hidden group-hover:border-aqua-500/30 transition-all duration-500">
-                  <div className="relative h-52 overflow-hidden">
-                    <img
-                      src={service.img}
-                      alt={service.title}
-                      className="w-full h-full object-cover group-hover:scale-115 transition-transform duration-700 ease-out"
-                    />
+                  <div className={`relative h-52 overflow-hidden ${service.gradientClass}`}>
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
                     <div className={`absolute top-4 right-4 w-12 h-12 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center shadow-lg`}>
                       {service.icon}
@@ -703,13 +692,7 @@ const App = () => {
             className="relative rounded-3xl overflow-hidden"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-aqua-600 via-ocean-600 to-deep-600" />
-            <div className="absolute inset-0 opacity-20">
-              <img
-                src="https://images.unsplash.com/photo-1572331165267-854da2b021b1?auto=format&fit=crop&q=80&w=1400&h=500"
-                alt="Pool background"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <div className="absolute inset-0 cta-pattern" />
             <motion.div
               animate={{ x: ['0%', '50%', '0%'] }}
               transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
@@ -769,18 +752,13 @@ const App = () => {
             viewport={{ once: true }}
             className="grid grid-cols-2 md:grid-cols-4 gap-5"
           >
-            {galleryImages.map((img, i) => (
+            {galleryPatterns.map((pattern, i) => (
               <motion.div
                 key={i}
                 variants={scaleIn}
                 whileHover={{ scale: 1.05, zIndex: 10 }}
-                className={`relative rounded-2xl overflow-hidden cursor-pointer group ${i === 0 || i === 5 ? 'md:col-span-2 md:row-span-2' : ''}`}
+                className={`relative rounded-2xl overflow-hidden cursor-pointer group ${i === 0 || i === 5 ? 'md:col-span-2 md:row-span-2' : ''} ${pattern}`}
               >
-                <img
-                  src={img}
-                  alt={`Gallery ${i + 1}`}
-                  className="w-full h-full object-cover min-h-56 group-hover:scale-110 transition-transform duration-700"
-                />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-6">
                   <motion.div
                     initial={{ y: 20, opacity: 0 }}
