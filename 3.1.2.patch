@@ -1,0 +1,30 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index a1f6b0a..01234a6 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -5,6 +5,7 @@ import {
+   Award, Droplets, Heart, Send, Check, Waves, Sparkles, 
+   Activity, Wind, Leaf, Sun, Moon, RefreshCw
+ } from 'lucide-react';
++import NewsFeed from './components/NewsFeed';
+ 
+ const App = () => {
+   const [menuOpen, setMenuOpen] = useState(false);
+@@ -20,7 +21,7 @@ const App = () => {
+   const heroScale = useTransform(scrollYProgress, [0, 0.15], [1, 0.95]);
+   const heroY = useTransform(scrollYProgress, [0, 0.15], [0, -50]);
+ 
+-  const sections = ['home', 'about', 'services', 'gallery', 'testimonials', 'contact'];
++  const sections = ['home', 'about', 'services', 'gallery', 'testimonials', 'news', 'contact'];
+ 
+   useEffect(() => {
+     const handleMouseMove = (e: MouseEvent) => {
+@@ -928,6 +929,8 @@ const App = () => {
+         </div>
+       </section>
+ 
++      <NewsFeed />
++
+       {/* Contact Section */}
+       <section id="contact" className="relative py-28 md:py-36">
+         <div className="absolute inset-0 bg-gradient-to-b from-ocean-950/20 via-slate-950 to-slate-950" />

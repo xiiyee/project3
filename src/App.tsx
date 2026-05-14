@@ -5,6 +5,7 @@ import {
   Award, Droplets, Heart, Send, Check, Waves, Sparkles, 
   Activity, Wind, Leaf, Sun, Moon, RefreshCw
 } from 'lucide-react';
+import NewsFeed from './components/NewsFeed';
 
 const App = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -20,7 +21,7 @@ const App = () => {
   const heroScale = useTransform(scrollYProgress, [0, 0.15], [1, 0.95]);
   const heroY = useTransform(scrollYProgress, [0, 0.15], [0, -50]);
 
-  const sections = ['home', 'about', 'services', 'gallery', 'testimonials', 'contact'];
+  const sections = ['home', 'about', 'services', 'gallery', 'testimonials', 'news', 'contact'];
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -927,6 +928,8 @@ const App = () => {
           </motion.div>
         </div>
       </section>
+
+      <NewsFeed />
 
       {/* Contact Section */}
       <section id="contact" className="relative py-28 md:py-36">
