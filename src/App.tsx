@@ -5,6 +5,7 @@ import {
   Award, Droplets, Heart, Send, Check, Waves, Sparkles, 
   Activity, Wind, Leaf, Sun, Moon, RefreshCw
 } from 'lucide-react';
+import NewsFeed from './components/NewsFeed';
 
 const App = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -927,6 +928,9 @@ const App = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* News Section */}
+      <NewsFeed />
 
       {/* Contact Section */}
       <section id="contact" className="relative py-28 md:py-36">
