@@ -1,0 +1,381 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index a1f6b0a..2fa763c 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,4 +1,4 @@
+-import React, { useState, useEffect, useRef } from 'react';
++import React, { useState, useEffect, useRef, useMemo } from 'react';
+ import { motion, useScroll, useTransform, AnimatePresence, type Variants } from 'framer-motion';
+ import { 
+   Phone, MapPin, Clock, Star, ArrowRight, Menu, X, Shield, 
+@@ -78,21 +78,121 @@ const App = () => {
+     visible: { opacity: 1, scale: 1, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
+   };
+ 
+-  const galleryImages = [
+-    'https://images.unsplash.com/photo-1572331165267-854da2b021b1?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1515023115689-589c33041d3c?auto=format&fit=crop&q=80&w=800&h=600',
+-    'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&q=80&w=800&h=600'
++  const galleryTiles = [
++    {
++      title: 'Reflective Lagoon',
++      subtitle: 'Calm tidal shimmer',
++      backgroundImage: 'linear-gradient(145deg, rgba(8,47,73,0.9), rgba(6,182,212,0.16) 45%, rgba(15,23,42,0.94)), radial-gradient(circle at 22% 28%, rgba(125,211,252,0.28) 0, transparent 26%), radial-gradient(circle at 78% 72%, rgba(34,211,238,0.22) 0, transparent 28%), repeating-radial-gradient(circle at 50% 50%, rgba(125,211,252,0.18) 0 8px, transparent 8px 24px)',
++      backgroundSize: '100% 100%, 100% 100%, 100% 100%, 180px 180px'
++    },
++    {
++      title: 'Aqua Current',
++      subtitle: 'Layered reef motion',
++      backgroundImage: 'linear-gradient(135deg, rgba(12,74,110,0.92), rgba(14,165,233,0.18) 50%, rgba(15,23,42,0.94)), repeating-linear-gradient(-20deg, rgba(34,211,238,0.16) 0 10px, transparent 10px 24px), radial-gradient(circle at 18% 24%, rgba(103,232,249,0.3) 0, transparent 24%), radial-gradient(circle at 78% 78%, rgba(6,182,212,0.22) 0, transparent 26%)',
++      backgroundSize: '100% 100%, 220px 220px, 100% 100%, 100% 100%'
++    },
++    {
++      title: 'Deep Tide',
++      subtitle: 'Ocean floor contour',
++      backgroundImage: 'linear-gradient(160deg, rgba(15,23,42,0.94), rgba(8,145,178,0.18) 48%, rgba(8,47,73,0.95)), repeating-radial-gradient(circle at 30% 40%, rgba(103,232,249,0.16) 0 7px, transparent 7px 20px), radial-gradient(circle at 72% 22%, rgba(59,130,246,0.22) 0, transparent 24%)',
++      backgroundSize: '100% 100%, 160px 160px, 100% 100%'
++    },
++    {
++      title: 'Coastal Mist',
++      subtitle: 'Soft spray reflections',
++      backgroundImage: 'linear-gradient(145deg, rgba(14,116,144,0.94), rgba(34,211,238,0.15) 52%, rgba(15,23,42,0.96)), repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 18px), radial-gradient(circle at 60% 30%, rgba(165,243,252,0.22) 0, transparent 26%)',
++      backgroundSize: '100% 100%, 120px 120px, 100% 100%'
++    },
++    {
++      title: 'Harbor Light',
++      subtitle: 'Ripples at dusk',
++      backgroundImage: 'linear-gradient(135deg, rgba(2,132,199,0.82), rgba(15,23,42,0.96) 65%), radial-gradient(circle at 24% 72%, rgba(34,211,238,0.28) 0, transparent 24%), radial-gradient(circle at 74% 24%, rgba(125,211,252,0.18) 0, transparent 20%), repeating-radial-gradient(circle at 50% 50%, rgba(191,219,254,0.14) 0 6px, transparent 6px 18px)',
++      backgroundSize: '100% 100%, 100% 100%, 100% 100%, 150px 150px'
++    },
++    {
++      title: 'Glasswater',
++      subtitle: 'Crystal pool geometry',
++      backgroundImage: 'linear-gradient(155deg, rgba(8,47,73,0.94), rgba(14,165,233,0.14) 45%, rgba(15,23,42,0.94)), repeating-linear-gradient(35deg, rgba(125,211,252,0.12) 0 12px, transparent 12px 26px), radial-gradient(circle at 70% 18%, rgba(34,211,238,0.3) 0, transparent 24%)',
++      backgroundSize: '100% 100%, 210px 210px, 100% 100%'
++    },
++    {
++      title: 'Blue Horizon',
++      subtitle: 'Open-water rhythm',
++      backgroundImage: 'linear-gradient(145deg, rgba(15,23,42,0.95), rgba(6,182,212,0.18) 45%, rgba(30,41,59,0.96)), radial-gradient(circle at 25% 25%, rgba(165,243,252,0.18) 0, transparent 22%), radial-gradient(circle at 78% 64%, rgba(59,130,246,0.24) 0, transparent 30%), repeating-linear-gradient(0deg, rgba(34,211,238,0.12) 0 3px, transparent 3px 22px)',
++      backgroundSize: '100% 100%, 100% 100%, 100% 100%, 180px 180px'
++    },
++    {
++      title: 'Wave Bloom',
++      subtitle: 'Radiant aquatic petals',
++      backgroundImage: 'linear-gradient(140deg, rgba(12,74,110,0.92), rgba(34,211,238,0.15) 48%, rgba(15,23,42,0.94)), repeating-radial-gradient(circle at 42% 38%, rgba(103,232,249,0.14) 0 10px, transparent 10px 24px), radial-gradient(circle at 76% 76%, rgba(34,211,238,0.2) 0, transparent 26%)',
++      backgroundSize: '100% 100%, 190px 190px, 100% 100%'
++    },
++    {
++      title: 'Marine Lattice',
++      subtitle: 'Structured wave grid',
++      backgroundImage: 'linear-gradient(135deg, rgba(15,23,42,0.96), rgba(6,182,212,0.12) 40%, rgba(8,47,73,0.94)), repeating-linear-gradient(45deg, rgba(34,211,238,0.12) 0 1px, transparent 1px 18px), repeating-linear-gradient(-45deg, rgba(125,211,252,0.09) 0 1px, transparent 1px 18px), radial-gradient(circle at 32% 68%, rgba(34,211,238,0.22) 0, transparent 26%)',
++      backgroundSize: '100% 100%, 150px 150px, 150px 150px, 100% 100%'
++    },
++    {
++      title: 'Pearl Basin',
++      subtitle: 'Luminous drift',
++      backgroundImage: 'linear-gradient(155deg, rgba(8,47,73,0.94), rgba(15,118,110,0.2) 46%, rgba(15,23,42,0.95)), radial-gradient(circle at 30% 70%, rgba(244,244,245,0.16) 0, transparent 18%), radial-gradient(circle at 70% 28%, rgba(125,211,252,0.2) 0, transparent 24%), repeating-radial-gradient(circle at 50% 50%, rgba(34,211,238,0.12) 0 5px, transparent 5px 16px)',
++      backgroundSize: '100% 100%, 100% 100%, 100% 100%, 140px 140px'
++    },
++    {
++      title: 'Tidal Bloom',
++      subtitle: 'Spa-surface serenity',
++      backgroundImage: 'linear-gradient(145deg, rgba(12,74,110,0.93), rgba(14,165,233,0.13) 45%, rgba(15,23,42,0.95)), repeating-linear-gradient(90deg, rgba(34,211,238,0.08) 0 12px, transparent 12px 28px), radial-gradient(circle at 22% 22%, rgba(165,243,252,0.24) 0, transparent 26%), radial-gradient(circle at 82% 74%, rgba(34,211,238,0.14) 0, transparent 24%)',
++      backgroundSize: '100% 100%, 220px 220px, 100% 100%, 100% 100%'
++    },
++    {
++      title: 'Midnight Reef',
++      subtitle: 'Deep aqua glow',
++      backgroundImage: 'linear-gradient(150deg, rgba(15,23,42,0.98), rgba(14,165,233,0.14) 42%, rgba(8,47,73,0.96)), radial-gradient(circle at 18% 82%, rgba(125,211,252,0.18) 0, transparent 22%), radial-gradient(circle at 82% 18%, rgba(34,211,238,0.22) 0, transparent 24%), repeating-radial-gradient(circle at 50% 50%, rgba(59,130,246,0.12) 0 7px, transparent 7px 22px)',
++      backgroundSize: '100% 100%, 100% 100%, 100% 100%, 170px 170px'
++    }
+   ];
+ 
++  const serviceCards = [
++    {
++      icon: <Activity className="w-8 h-8" />,
++      title: 'Swimming Training',
++      desc: 'Professional swimming programs for all ages with certified instructors and state-of-the-art facilities.',
++      color: 'from-aqua-500 to-cyan-400',
++      surface: 'linear-gradient(160deg, rgba(6,182,212,0.2), rgba(15,23,42,0.1) 55%, rgba(15,23,42,0.85)), radial-gradient(circle at 20% 20%, rgba(103,232,249,0.25), transparent 28%)'
++    },
++    {
++      icon: <Leaf className="w-8 h-8" />,
++      title: 'Spa Treatments',
++      desc: 'Luxurious spa treatments and massage therapies designed for ultimate relaxation and rejuvenation.',
++      color: 'from-ocean-500 to-blue-400',
++      surface: 'linear-gradient(160deg, rgba(14,116,144,0.22), rgba(15,23,42,0.12) 58%, rgba(15,23,42,0.88)), radial-gradient(circle at 78% 20%, rgba(125,211,252,0.2), transparent 26%)'
++    },
++    {
++      icon: <Wind className="w-8 h-8" />,
++      title: 'Hydrotherapy',
++      desc: 'Advanced hydrotherapy for recovery, pain relief, and overall wellness enhancement.',
++      color: 'from-deep-500 to-indigo-400',
++      surface: 'linear-gradient(155deg, rgba(30,64,175,0.2), rgba(15,23,42,0.14) 52%, rgba(15,23,42,0.9)), radial-gradient(circle at 24% 80%, rgba(96,165,250,0.18), transparent 26%)'
++    },
++    {
++      icon: <Heart className="w-8 h-8" />,
++      title: 'Wellness Packages',
++      desc: 'Custom wellness packages combining training, spa access, and nutritional guidance.',
++      color: 'from-emerald-500 to-teal-400',
++      surface: 'linear-gradient(160deg, rgba(16,185,129,0.18), rgba(15,23,42,0.12) 52%, rgba(15,23,42,0.88)), radial-gradient(circle at 72% 28%, rgba(94,234,212,0.18), transparent 24%)'
++    }
++  ];
++
++  const heroParticles = useMemo(
++    () => [...Array(15)].map((_, i) => ({
++      delay: i * 0.6,
++      left: `${Math.random() * 100}%`,
++      size: 3 + Math.random() * 6
++    })),
++    []
++  );
++
+   const WaterParticle = ({ delay, left, size }: { delay: number; left: string; size: number }) => (
+     <motion.div
+       className="absolute rounded-full bg-gradient-to-br from-aqua-300 to-ocean-400"
+@@ -288,23 +388,37 @@ const App = () => {
+         
+         <div className="absolute inset-0">
+           <motion.div
+-            animate={{ scale: [1, 1.1, 1] }}
++            animate={{ backgroundPosition: ['0px 0px, 0px 0px, 0px 0px', '0px 0px, 160px 160px, 80px 80px', '0px 0px, 0px 0px, 0px 0px'] }}
++            transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
++            className="absolute inset-0"
++            style={{
++              backgroundImage: 'linear-gradient(135deg, rgba(2,132,199,0.16), rgba(15,23,42,0.92) 58%, rgba(8,47,73,0.95)), repeating-linear-gradient(0deg, rgba(125,211,252,0.16) 0 1px, transparent 1px 80px), repeating-linear-gradient(90deg, rgba(34,211,238,0.12) 0 1px, transparent 1px 80px)',
++              backgroundSize: '100% 100%, 160px 160px, 160px 160px'
++            }}
++          />
++          <motion.div
++            animate={{ scale: [1, 1.08, 1], rotate: [0, 2, 0] }}
+             transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+             className="absolute inset-0"
+-          >
+-            <img
+-              src="https://images.unsplash.com/photo-1572331165267-854da2b021b1?auto=format&fit=crop&q=80&w=1920&h=1080"
+-              alt="Luxury Pool"
+-              className="w-full h-full object-cover"
+-            />
+-          </motion.div>
+-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-deep-950/60 to-slate-950" />
+-          <div className="absolute inset-0 bg-gradient-to-r from-ocean-900/30 via-deep-900/20 to-aqua-900/30" />
++            style={{
++              backgroundImage: 'radial-gradient(circle at 20% 20%, rgba(103,232,249,0.22) 0, transparent 28%), radial-gradient(circle at 80% 22%, rgba(59,130,246,0.18) 0, transparent 30%), radial-gradient(circle at 50% 75%, rgba(34,211,238,0.2) 0, transparent 36%)'
++            }}
++          />
++          <motion.div
++            animate={{ x: ['0%', '-8%', '0%'] }}
++            transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
++            className="absolute inset-0 opacity-70"
++            style={{
++              backgroundImage: 'linear-gradient(180deg, transparent 0%, rgba(34,211,238,0.1) 58%, rgba(15,23,42,0) 100%), radial-gradient(60% 30% at 20% 72%, rgba(34,211,238,0.18) 0, transparent 70%), radial-gradient(55% 28% at 78% 78%, rgba(125,211,252,0.16) 0, transparent 70%)'
++            }}
++          />
++          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/82 via-deep-950/58 to-slate-950" />
++          <div className="absolute inset-0 bg-gradient-to-r from-ocean-900/25 via-deep-900/18 to-aqua-900/28" />
+           <div className="absolute inset-0 water-overlay" />
+         </div>
+ 
+-        {[...Array(15)].map((_, i) => (
+-          <WaterParticle key={i} delay={i * 0.6} left={`${Math.random() * 100}%`} size={3 + Math.random() * 6} />
++        {heroParticles.map((particle, i) => (
++          <WaterParticle key={i} delay={particle.delay} left={particle.left} size={particle.size} />
+         ))}
+ 
+         <motion.div
+@@ -483,20 +597,38 @@ const App = () => {
+             </motion.div>
+ 
+             <motion.div variants={scaleIn} className="relative">
+-              <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-ocean-900/50">
++              <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-ocean-900/50 min-h-[36rem]">
+                 <motion.div
+                   whileHover={{ scale: 1.02 }}
+                   transition={{ duration: 0.7 }}
+-                  className="overflow-hidden rounded-3xl"
++                  className="absolute inset-0 overflow-hidden rounded-3xl"
++                  style={{
++                    backgroundImage: 'linear-gradient(155deg, rgba(15,23,42,0.94), rgba(14,165,233,0.16) 42%, rgba(8,47,73,0.95)), radial-gradient(circle at 24% 22%, rgba(125,211,252,0.28) 0, transparent 26%), radial-gradient(circle at 74% 26%, rgba(34,211,238,0.18) 0, transparent 24%), repeating-radial-gradient(circle at 50% 50%, rgba(103,232,249,0.16) 0 8px, transparent 8px 24px)',
++                    backgroundSize: '100% 100%, 100% 100%, 100% 100%, 180px 180px'
++                  }}
+                 >
+-                  <img
+-                    src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&q=80&w=900&h=1100"
+-                    alt="Swimming Training & Spa"
+-                    className="w-full h-auto object-cover"
++                  <motion.div
++                    animate={{ y: ['0%', '-4%', '0%'] }}
++                    transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
++                    className="absolute inset-x-0 bottom-0 h-2/3"
++                    style={{
++                      backgroundImage: 'linear-gradient(180deg, transparent 0%, rgba(34,211,238,0.1) 58%, rgba(15,23,42,0) 100%), radial-gradient(80% 36% at 18% 82%, rgba(34,211,238,0.18) 0, transparent 70%), radial-gradient(70% 32% at 82% 86%, rgba(125,211,252,0.15) 0, transparent 68%)'
++                    }}
+                   />
++                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/84 via-slate-950/20 to-transparent" />
++                  <div className="absolute inset-x-10 top-10 rounded-[2rem] border border-white/10 bg-slate-950/20 backdrop-blur-sm px-6 py-5">
++                    <div className="flex items-center gap-4 text-aqua-100">
++                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-aqua-400/30 to-ocean-500/30 border border-aqua-300/30 flex items-center justify-center shadow-lg shadow-aqua-500/10">
++                        <Waves className="w-7 h-7 text-aqua-200" />
++                      </div>
++                      <div>
++                        <div className="text-sm uppercase tracking-[0.35em] text-aqua-300/70">Aquatic Atmosphere</div>
++                        <div className="text-2xl font-semibold text-white">Training, therapy, and spa calm</div>
++                      </div>
++                    </div>
++                  </div>
+                 </motion.div>
+-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30" />
+-                
++
+                 <motion.div
+                   animate={{ opacity: [0.5, 1, 0.5] }}
+                   transition={{ duration: 3, repeat: Infinity }}
+@@ -584,36 +716,7 @@ const App = () => {
+             viewport={{ once: true }}
+             className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20"
+           >
+-            {[
+-              {
+-                icon: <Activity className="w-8 h-8" />,
+-                title: 'Swimming Training',
+-                desc: 'Professional swimming programs for all ages with certified instructors and state-of-the-art facilities.',
+-                img: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&q=80&w=500&h=350',
+-                color: 'from-aqua-500 to-cyan-400'
+-              },
+-              {
+-                icon: <Leaf className="w-8 h-8" />,
+-                title: 'Spa Treatments',
+-                desc: 'Luxurious spa treatments and massage therapies designed for ultimate relaxation and rejuvenation.',
+-                img: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=500&h=350',
+-                color: 'from-ocean-500 to-blue-400'
+-              },
+-              {
+-                icon: <Wind className="w-8 h-8" />,
+-                title: 'Hydrotherapy',
+-                desc: 'Advanced hydrotherapy for recovery, pain relief, and overall wellness enhancement.',
+-                img: 'https://images.unsplash.com/photo-1515023115689-589c33041d3c?auto=format&fit=crop&q=80&w=500&h=350',
+-                color: 'from-deep-500 to-indigo-400'
+-              },
+-              {
+-                icon: <Heart className="w-8 h-8" />,
+-                title: 'Wellness Packages',
+-                desc: 'Custom wellness packages combining training, spa access, and nutritional guidance.',
+-                img: 'https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?auto=format&fit=crop&q=80&w=500&h=350',
+-                color: 'from-emerald-500 to-teal-400'
+-              }
+-            ].map((service, i) => (
++            {serviceCards.map((service, i) => (
+               <motion.div
+                 key={i}
+                 variants={fadeInUp}
+@@ -622,22 +725,22 @@ const App = () => {
+               >
+                 <div className="absolute inset-0 border-gradient rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                 <div className="relative bg-slate-900/80 border border-aqua-500/10 rounded-3xl h-full overflow-hidden group-hover:border-aqua-500/30 transition-all duration-500">
+-                  <div className="relative h-52 overflow-hidden">
+-                    <img
+-                      src={service.img}
+-                      alt={service.title}
+-                      className="w-full h-full object-cover group-hover:scale-115 transition-transform duration-700 ease-out"
+-                    />
+-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
+-                    <div className={`absolute top-4 right-4 w-12 h-12 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center shadow-lg`}>
+-                      {service.icon}
++                  <div className="absolute inset-0 opacity-90" style={{ backgroundImage: service.surface }} />
++                  <div className="relative p-6 flex h-full flex-col">
++                    <div className="flex items-start justify-between gap-4 mb-10">
++                      <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center shadow-lg shadow-aqua-900/20`}>
++                        {service.icon}
++                      </div>
++                      <div className="h-12 w-12 rounded-full border border-aqua-300/15 bg-white/5" />
+                     </div>
+-                  </div>
+-                  <div className="p-6">
+                     <h3 className="text-xl font-bold mb-3 text-white group-hover:text-aqua-300 transition-colors">
+                       {service.title}
+                     </h3>
+-                    <p className="text-slate-400 text-sm leading-relaxed">{service.desc}</p>
++                    <p className="text-slate-400 text-sm leading-relaxed mb-8">{service.desc}</p>
++                    <div className="mt-auto pt-6 border-t border-aqua-500/10 flex items-center justify-between text-xs uppercase tracking-[0.3em] text-aqua-200/70">
++                      <span>Signature</span>
++                      <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1.5" />
++                    </div>
+                   </div>
+                 </div>
+               </motion.div>
+@@ -703,13 +806,13 @@ const App = () => {
+             className="relative rounded-3xl overflow-hidden"
+           >
+             <div className="absolute inset-0 bg-gradient-to-r from-aqua-600 via-ocean-600 to-deep-600" />
+-            <div className="absolute inset-0 opacity-20">
+-              <img
+-                src="https://images.unsplash.com/photo-1572331165267-854da2b021b1?auto=format&fit=crop&q=80&w=1400&h=500"
+-                alt="Pool background"
+-                className="w-full h-full object-cover"
+-              />
+-            </div>
++            <div
++              className="absolute inset-0 opacity-40"
++              style={{
++                backgroundImage: 'radial-gradient(circle at 20% 20%, rgba(255,255,255,0.16) 0, transparent 24%), radial-gradient(circle at 80% 24%, rgba(103,232,249,0.18) 0, transparent 22%), repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 20px)',
++                backgroundSize: '100% 100%, 100% 100%, 180px 180px'
++              }}
++            />
+             <motion.div
+               animate={{ x: ['0%', '50%', '0%'] }}
+               transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+@@ -769,19 +872,24 @@ const App = () => {
+             viewport={{ once: true }}
+             className="grid grid-cols-2 md:grid-cols-4 gap-5"
+           >
+-            {galleryImages.map((img, i) => (
++            {galleryTiles.map((tile, i) => (
+               <motion.div
+-                key={i}
++                key={tile.title}
+                 variants={scaleIn}
+                 whileHover={{ scale: 1.05, zIndex: 10 }}
+                 className={`relative rounded-2xl overflow-hidden cursor-pointer group ${i === 0 || i === 5 ? 'md:col-span-2 md:row-span-2' : ''}`}
+               >
+-                <img
+-                  src={img}
+-                  alt={`Gallery ${i + 1}`}
+-                  className="w-full h-full object-cover min-h-56 group-hover:scale-110 transition-transform duration-700"
+-                />
+-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-6">
++                <div
++                  className="w-full h-full min-h-56 transition-transform duration-700 group-hover:scale-110"
++                  style={{
++                    backgroundImage: tile.backgroundImage,
++                    backgroundSize: tile.backgroundSize,
++                    backgroundPosition: 'center'
++                  }}
++                >
++                  <div className="absolute inset-0 opacity-20 mix-blend-screen" style={{ backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.12), transparent 45%), radial-gradient(circle at center, rgba(255,255,255,0.1), transparent 55%)' }} />
++                </div>
++                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-6">
+                   <motion.div
+                     initial={{ y: 20, opacity: 0 }}
+                     whileHover={{ y: 0, opacity: 1 }}
+@@ -790,7 +898,10 @@ const App = () => {
+                     <div className="w-10 h-10 rounded-full bg-aqua-500 flex items-center justify-center">
+                       <Sparkles className="w-5 h-5" />
+                     </div>
+-                    <span className="font-semibold text-aqua-300">View Project</span>
++                    <div>
++                      <div className="font-semibold text-aqua-300">{tile.title}</div>
++                      <div className="text-xs uppercase tracking-[0.3em] text-white/60">{tile.subtitle}</div>
++                    </div>
+                   </motion.div>
+                 </div>
+                 <div className="absolute inset-0 border-2 border-aqua-400/0 rounded-2xl group-hover:border-aqua-400/30 transition-all duration-500 pointer-events-none" />
